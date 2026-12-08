@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --university-navy: #09213b;
+    --university-navy-soft: #12385d;
+    --university-green: #16453e;
+    --university-gold: #d8ab42;
+    --university-gold-soft: #efe1bd;
+    --university-slate: #eef4f1;
+    --university-surface: #f7faf9;
+  }
+}
+
+.arabic-text {
+  font-family: 'Amiri', serif;
+}
+
+/* University-inspired grid background */
+.bg-university-pattern {
+  background-color: var(--university-navy);
+  background-image:
+    radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    radial-gradient(var(--university-gold) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(13, 71, 99, 0.7), rgba(17, 46, 56, 0.94));
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+  background-position: 0 0, 13px 13px, 0 0;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(7, 34, 58, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(216, 171, 66, 0.30);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(22, 69, 62, 0.15);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 107, 79, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 162, 39, 0.5);
+}
