@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// Empty in local dev (the Vite proxy handles /api); set on Vercel in production
+const API_ROOT = import.meta.env.VITE_API_URL || '';
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${API_ROOT}/api`,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -27,7 +30,7 @@ api.interceptors.response.use(
       const refreshToken = localStorage.getItem('refresh_token');
       if (refreshToken) {
         try {
-          const res = await axios.post('/api/auth/token/refresh/', { refresh: refreshToken });
+          const res = await axios.post(`${API_ROOT}/api/auth/token/refresh/`, { refresh: refreshToken });
           if (res.status === 200) {
             localStorage.setItem('access_token', res.data.access);
             originalRequest.headers.Authorization = `Bearer ${res.data.access}`;

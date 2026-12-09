@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/media/:path*",
+      "destination": "https://sabithk.pythonanywhere.com/media/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
